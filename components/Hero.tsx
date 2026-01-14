@@ -1,6 +1,6 @@
 'use client'
 import styles from './Hero.module.css'
-import { FaGithub, FaLinkedin, FaTwitter, FaEnvelope } from 'react-icons/fa'
+import { FaGithub, FaLinkedin, FaInstagram, FaEnvelope } from 'react-icons/fa'
 
 export default function Hero() {
   return (
@@ -39,7 +39,7 @@ export default function Hero() {
               <FaLinkedin />
             </a>
             <a href="https://www.instagram.com/maliksalmancoffical/" target="_blank" rel="noopener noreferrer">
-              <FaTwitter />
+              <FaInstagram />
             </a>
             <a href="mailto:salman@example.com">
               <FaEnvelope />
