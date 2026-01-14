@@ -1,0 +1,194 @@
+.skills {
+  padding: 100px 0;
+  background: white;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .skills {
+    padding: 60px 0;
+  }
+}
+
+.skills::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(139, 92, 246, 0.05));
+  clip-path: polygon(0 0, 100% 0, 100% 50%, 0 100%);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  animation: fadeIn 0.8s ease both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.sectionTitle {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  position: relative;
+  padding-bottom: 1rem;
+  animation: fadeInDown 1s ease both;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sectionTitle::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  border-radius: 2px;
+}
+
+.skillsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  animation: fadeIn 1s ease both;
+  animation-delay: 0.3s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.skillCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 2rem;
+  background: white;
+  border-radius: 20px;
+  transition: all 0.4s ease;
+  border: 2px solid var(--border-color);
+  animation: fadeInScale 0.6s ease both;
+  position: relative;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.skillCard:nth-child(1) { animation-delay: 0.05s; }
+.skillCard:nth-child(2) { animation-delay: 0.1s; }
+.skillCard:nth-child(3) { animation-delay: 0.15s; }
+.skillCard:nth-child(4) { animation-delay: 0.2s; }
+.skillCard:nth-child(5) { animation-delay: 0.25s; }
+.skillCard:nth-child(6) { animation-delay: 0.3s; }
+.skillCard:nth-child(7) { animation-delay: 0.35s; }
+.skillCard:nth-child(8) { animation-delay: 0.4s; }
+.skillCard:nth-child(9) { animation-delay: 0.45s; }
+.skillCard:nth-child(10) { animation-delay: 0.5s; }
+.skillCard:nth-child(11) { animation-delay: 0.55s; }
+.skillCard:nth-child(12) { animation-delay: 0.6s; }
+.skillCard:nth-child(13) { animation-delay: 0.65s; }
+.skillCard:nth-child(14) { animation-delay: 0.7s; }
+.skillCard:nth-child(15) { animation-delay: 0.75s; }
+.skillCard:nth-child(16) { animation-delay: 0.8s; }
+
+.skillCard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.skillCard:hover::before {
+  opacity: 1;
+}
+
+.skillCard:hover {
+  transform: translateY(-15px) rotate(5deg);
+  box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
+  border-color: var(--primary-color);
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  transition: all 0.4s ease;
+}
+
+.skillCard:hover .icon {
+  transform: rotateY(360deg) scale(1.2);
+  filter: drop-shadow(0 5px 15px currentColor);
+}
+
+.skillCard p {
+  font-weight: 600;
+  color: var(--text-color);
+  font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+  .sectionTitle {
+    font-size: 2rem;
+  }
+
+  .skillsGrid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+  }
+
+  .skillCard {
+    padding: 1.5rem;
+  }
+
+  .icon {
+    font-size: 2.5rem;
+  }
+}
